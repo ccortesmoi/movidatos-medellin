@@ -95,7 +95,12 @@ export function DashboardClient() {
 
   return (
     <div className="space-y-6">
-      <MetodologiaBanner periodo={data.periodo} estado={data.estado} />
+      <MetodologiaBanner
+        periodo={data.periodo}
+        estado={data.estado}
+        totalEventos={data.total_eventos}
+        escenarios={data.escenarios}
+      />
 
       <PanoramaSection
         periodo={data.periodo}

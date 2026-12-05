@@ -5,6 +5,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  LabelList,
   Legend,
   ResponsiveContainer,
   Tooltip,
@@ -49,6 +50,14 @@ export function CoberturaSection({
 
   const conteo6257 = escenarios["6257"].por_radio_m[radioActivo];
   const conteo3116 = escenarios["3116"].por_radio_m[radioActivo];
+  const min250 = Math.min(
+    escenarios["6257"].por_radio_m["250"],
+    escenarios["3116"].por_radio_m["250"]
+  );
+  const max250 = Math.max(
+    escenarios["6257"].por_radio_m["250"],
+    escenarios["3116"].por_radio_m["250"]
+  );
 
   const chartData: CoberturaChartRow[] = RADIOS.map((radio) => ({
     radioLabel: `${radio} m`,
@@ -76,11 +85,11 @@ export function CoberturaSection({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex max-w-full flex-wrap items-center gap-2 sm:gap-3">
           <div
             role="group"
             aria-label="Selector de radio en metros"
-            className="inline-flex rounded-xl bg-slate-100 p-1"
+            className="flex max-w-full flex-wrap gap-1 rounded-xl bg-slate-100 p-1"
           >
             {RADIOS.map((radio) => {
               const active = radioActivo === radio;
@@ -90,7 +99,7 @@ export function CoberturaSection({
                   type="button"
                   onClick={() => setRadioActivo(radio)}
                   aria-pressed={active}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${
                     active
                       ? "bg-white text-indigo-700 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
@@ -105,7 +114,7 @@ export function CoberturaSection({
           <div
             role="group"
             aria-label="Selector de escenario CRS"
-            className="inline-flex rounded-xl bg-slate-100 p-1"
+            className="flex max-w-full flex-wrap gap-1 rounded-xl bg-slate-100 p-1"
           >
             {MODOS_CRS.map((modo) => {
               const active = modoCrs === modo.id;
@@ -115,7 +124,7 @@ export function CoberturaSection({
                   type="button"
                   onClick={() => setModoCrs(modo.id)}
                   aria-pressed={active}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors sm:px-3 ${
                     active
                       ? "bg-white text-indigo-700 shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
@@ -129,7 +138,11 @@ export function CoberturaSection({
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div
+        className={`mt-5 grid grid-cols-1 gap-4 ${
+          modoCrs === "ambos" ? "sm:grid-cols-2" : ""
+        }`}
+      >
         {(modoCrs === "6257" || modoCrs === "ambos") && (
           <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
@@ -173,7 +186,7 @@ export function CoberturaSection({
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <BarChart
             data={chartData}
-            margin={{ top: 12, right: 16, left: 0, bottom: 8 }}
+            margin={{ top: 24, right: 12, left: 0, bottom: 8 }}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
             <XAxis
@@ -227,7 +240,18 @@ export function CoberturaSection({
                 fill="#4f46e5"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={56}
-              />
+              >
+                <LabelList
+                  dataKey="crs6257"
+                  position="top"
+                  fill="#3730a3"
+                  fontSize={modoCrs === "ambos" ? 10 : 11}
+                  fontWeight={600}
+                  formatter={(value: unknown) =>
+                    typeof value === "number" ? formatInt(value) : ""
+                  }
+                />
+              </Bar>
             )}
             {(modoCrs === "3116" || modoCrs === "ambos") && (
               <Bar
@@ -236,7 +260,18 @@ export function CoberturaSection({
                 fill="#0284c7"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={56}
-              />
+              >
+                <LabelList
+                  dataKey="crs3116"
+                  position="top"
+                  fill="#0369a1"
+                  fontSize={modoCrs === "ambos" ? 10 : 11}
+                  fontWeight={600}
+                  formatter={(value: unknown) =>
+                    typeof value === "number" ? formatInt(value) : ""
+                  }
+                />
+              </Bar>
             )}
           </BarChart>
         </ResponsiveContainer>
@@ -259,8 +294,8 @@ export function CoberturaSection({
           </li>
           <li>
             <strong>Ambigüedad vial:</strong> ampliar el radio a 250 m incrementa
-            el conteo (797–805), pero introduce mayor ambigüedad por vías
-            cercanas o paralelas.
+            el conteo ({formatInt(min250)}–{formatInt(max250)}), pero introduce
+            mayor ambigüedad por vías cercanas o paralelas.
           </li>
           <li>
             <strong>Sin inferencia causal ni calidad garantizada:</strong>{" "}

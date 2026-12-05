@@ -1,0 +1,71 @@
+{
+  "periodo": "2023-10",
+  "estado": "prototipo interno; licencias pendientes; CRS SIMM hipotético",
+  "total_eventos": 2249,
+  "escenarios": {
+    "6257": {
+      "positivas": 284,
+      "por_radio_m": {
+        "50": 118,
+        "100": 284,
+        "250": 797
+      }
+    },
+    "3116": {
+      "positivas": 285,
+      "por_radio_m": {
+        "50": 116,
+        "100": 285,
+        "250": 805
+      }
+    }
+  },
+  "horas_ciudad_por_bloque": [
+    {
+      "inicio": 0,
+      "eventos": 244
+    },
+    {
+      "inicio": 6,
+      "eventos": 766
+    },
+    {
+      "inicio": 12,
+      "eventos": 686
+    },
+    {
+      "inicio": 18,
+      "eventos": 553
+    }
+  ],
+  "mapa": {
+    "crs": 9377,
+    "tamano_celda_m": 1000,
+    "minimo": 5,
+    "celdas": [
+      {
+        "x_centro": 4714500,
+        "y_centro": 2246500,
+        "camaras": 5
+      }
+    ],
+    "tipo": "inventario de cámaras 2026 sin vigencia histórica"
+  },
+  "cobertura_simm": [
+    {
+      "subsistema": "ARS",
+      "horas_ausentes": 6030,
+      "horas_calendario": 308016
+    },
+    {
+      "subsistema": "CCTV",
+      "horas_ausentes": 2961,
+      "horas_calendario": 194928
+    },
+    {
+      "subsistema": "FT",
+      "horas_ausentes": 3184,
+      "horas_calendario": 27528
+    }
+  ]
+}

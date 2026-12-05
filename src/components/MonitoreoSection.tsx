@@ -6,6 +6,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -98,7 +99,7 @@ export function MonitoreoSection({ coberturaSimm }: MonitoreoSectionProps) {
         <div
           role="group"
           aria-label="Selector de subsistema SIMM"
-          className="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1"
+          className="flex max-w-full flex-wrap gap-1 rounded-xl bg-slate-100 p-1"
         >
           {OPCIONES_FILTRO.map((opcion) => {
             const active = seleccion === opcion;
@@ -165,7 +166,7 @@ export function MonitoreoSection({ coberturaSimm }: MonitoreoSectionProps) {
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <BarChart
             data={chartData}
-            margin={{ top: 12, right: 16, left: 0, bottom: 8 }}
+            margin={{ top: 24, right: 12, left: 0, bottom: 8 }}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
             <XAxis
@@ -175,7 +176,7 @@ export function MonitoreoSection({ coberturaSimm }: MonitoreoSectionProps) {
               tickLine={false}
             />
             <YAxis
-              domain={[80, 100]}
+              domain={[0, 100]}
               tickFormatter={(v: number) => `${v}%`}
               tick={{ fill: "#475569", fontSize: 12 }}
               axisLine={false}
@@ -214,6 +215,16 @@ export function MonitoreoSection({ coberturaSimm }: MonitoreoSectionProps) {
                   fill={entry.activo ? "#059669" : "#cbd5e1"}
                 />
               ))}
+              <LabelList
+                dataKey="disponibilidadPct"
+                position="top"
+                fill="#065f46"
+                fontSize={11}
+                fontWeight={600}
+                formatter={(value: unknown) =>
+                  typeof value === "number" ? `${formatDecimal(value, 1)}%` : ""
+                }
+              />
             </Bar>
           </BarChart>
         </ResponsiveContainer>

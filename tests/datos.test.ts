@@ -1,7 +1,7 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   calcularDisponibilidad,
   calcularDisponibilidadGlobal,
@@ -9,6 +9,7 @@ import {
   calcularPromedioDiarioOctubre,
   parseDatosMvp,
 } from "@/lib/datos-schema";
+import * as datosService from "@/lib/datos-service";
 import {
   clearDatosCache,
   DatosMvpError,
@@ -28,6 +29,7 @@ async function createTempJsonFile(content: string): Promise<string> {
 }
 
 afterEach(async () => {
+  vi.restoreAllMocks();
   clearDatosCache();
   while (tempDirs.length > 0) {
     const dir = tempDirs.pop();
@@ -142,6 +144,30 @@ describe("Validación y coherencia de datos_mvp.json", () => {
       ausentesMayores.cobertura_simm[2].horas_calendario + 1;
     expect(() => parseDatosMvp(ausentesMayores)).toThrow();
   });
+
+  it("invalida la caché cuando cambia el archivo en disco y limpia caché en error", async () => {
+    const base = await getDatosMvp(getDefaultDatosPath());
+    const tempPath = await createTempJsonFile(JSON.stringify(base));
+
+    const first = await getDatosMvp(tempPath);
+    expect(first.estado).toBe(base.estado);
+
+    const updated = structuredClone(base);
+    updated.estado = "estado actualizado en caché";
+    await writeFile(tempPath, JSON.stringify(updated), "utf-8");
+    const futureTime = new Date(Date.now() + 5000);
+    await utimes(tempPath, futureTime, futureTime);
+
+    const second = await getDatosMvp(tempPath);
+    expect(second.estado).toBe("estado actualizado en caché");
+
+    await writeFile(tempPath, "{ roto", "utf-8");
+    const futureTime2 = new Date(Date.now() + 10000);
+    await utimes(tempPath, futureTime2, futureTime2);
+    await expect(getDatosMvp(tempPath)).rejects.toMatchObject({
+      code: "INVALID_JSON",
+    });
+  });
 });
 
 describe("Endpoint GET /api/datos", () => {
@@ -152,5 +178,26 @@ describe("Endpoint GET /api/datos", () => {
     expect(body.periodo).toBe("2023-10");
     expect(body.total_eventos).toBe(2249);
     expect("mapa" in body).toBe(false);
+  });
+
+  it("responde 503 cuando falta el archivo de datos", async () => {
+    vi.spyOn(datosService, "getDatosMvp").mockRejectedValueOnce(
+      new DatosMvpError("No se encontró el archivo local de datos.", "FILE_NOT_FOUND")
+    );
+    const response = await GET();
+    expect(response.status).toBe(503);
+    const body = (await response.json()) as { error: string; code: string };
+    expect(body.code).toBe("FILE_NOT_FOUND");
+    expect(body.error).toContain("No se encontró");
+  });
+
+  it("responde 500 cuando el JSON es inválido o falla la validación", async () => {
+    vi.spyOn(datosService, "getDatosMvp").mockRejectedValueOnce(
+      new DatosMvpError("El archivo de datos no contiene un JSON válido.", "INVALID_JSON")
+    );
+    const response = await GET();
+    expect(response.status).toBe(500);
+    const body = (await response.json()) as { error: string; code: string };
+    expect(body.code).toBe("INVALID_JSON");
   });
 });

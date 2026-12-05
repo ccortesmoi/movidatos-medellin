@@ -5,6 +5,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -120,7 +121,7 @@ export function PanoramaSection({
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <BarChart
             data={chartData}
-            margin={{ top: 12, right: 16, left: 0, bottom: 8 }}
+            margin={{ top: 24, right: 12, left: 0, bottom: 8 }}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
             <XAxis
@@ -160,6 +161,16 @@ export function PanoramaSection({
                   fill={entry.esPico ? "#4f46e5" : "#94a3b8"}
                 />
               ))}
+              <LabelList
+                dataKey="eventos"
+                position="top"
+                fill="#334155"
+                fontSize={11}
+                fontWeight={600}
+                formatter={(value: unknown) =>
+                  typeof value === "number" ? formatInt(value) : ""
+                }
+              />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
