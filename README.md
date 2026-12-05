@@ -19,7 +19,7 @@ Una única página responsiva respaldada por una API local (`GET /api/datos`) qu
 
 - **Fuente local del prototipo:** `data/datos_mvp.json` (agregados históricos sin identificadores ni coordenadas individuales).
 - **Corte temporal:** el periodo analizado corresponde a **octubre de 2023 (`2023-10`)**; el inventario de fotodetección fue consultado en **diciembre de 2026** (sin vigencia histórica confirmada para octubre de 2023).
-- **Licencias y privacidad:** las licencias específicas de las fuentes permanecen **sin confirmar**. Prototipo exclusivamente de uso interno y local; no publicar el repositorio ni desplegar en entornos públicos (por ejemplo, Vercel) hasta confirmar licencias y completar la revisión de privacidad.
+- **Licencias y privacidad:** las licencias específicas de las fuentes permanecen **sin confirmar**. Prototipo de uso interno con acceso restringido. La difusión pública queda condicionada a la confirmación de las licencias específicas, la revisión de privacidad y la autorización de publicación.
 - **Notas metodológicas:**
   - Los CRS `6257` y `3116` son hipótesis alternativas; nunca deben sumarse ni interpretarse como ubicaciones verificadas.
   - Los cruces usan distancia euclidiana inclusiva y misma hora civil hipotética `[HH:00, HH+1:00)`, pendiente de confirmación.
@@ -62,18 +62,16 @@ De 2.249 eventos, 284 o 285 tienen alguna medición positiva de velocidad e inte
 
 Se conservaron siniestros distintos que compartían coordenadas, velocidades nulas, intensidades cero y horas ausentes como estados diferenciados. Se excluyeron del cruce espacial 7.440 observaciones de ubicación anómala. Se ensayaron EPSG:6257 y EPSG:3116, reproyectando a 9377. Se cuenta cada evento una vez por escenario y radio. El tablero lee solo agregados y calcula porcentajes desde sus denominadores. Los usos y atribuciones de los datos se detallan en [DATA_LICENSES.md](DATA_LICENSES.md).
 
-## Equipo y entrega
+## Autor y entrega
 
-Cátedra Industria TI, Universidad Nacional de Colombia, sede Medellín. Integrantes (cinco nombres pendientes de confirmación por el equipo): 1. ___ · 2. ___ · 3. ___ · 4. ___ · 5. ___.
+Cátedra Industria TI, Universidad Nacional de Colombia, sede Medellín. **Autor: Carlos Daniel Cortés Morales.**
 
-URL definitiva de Vercel: pendiente de autorización de publicación.
+Demo académica con autenticación de Vercel. [MoviDatos Medellín](https://movidatos-medellin.vercel.app/) · [Repositorio privado](https://github.com/ccortesmoi/movidatos-medellin).
 
-Antigravity asistió el desarrollo; el equipo reportó una auditoría externa posterior. Codex apoyó el trabajo previo de datos y la preparación documental y técnica de esta copia. El guion está en [PITCH.md](PITCH.md) y la evidencia de ejecución, rúbrica y pendientes en [ENTREGA.md](ENTREGA.md).
+Antigravity asistió el desarrollo; se realizó una auditoría externa posterior. Codex apoyó el trabajo previo de datos y la preparación documental y técnica de esta copia. La evidencia de ejecución, rúbrica y condiciones de entrega se documenta en [ENTREGA.md](ENTREGA.md).
 
 ## GitHub y Vercel
 
 Usar Node 24.x y el lockfile. Desde la raíz ejecutar `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` y `npm start`. En Windows puede usarse `npm.cmd`. La consulta de datos funciona desde el archivo local, sin variables de entorno de aplicación, llaves ni base de datos.
 
-El paquete Git conserva la rama main y el historial del equipo. Antes del envío, revisar git status, git log y git remote -v. Con autorización, configurar el remoto privado de GitHub y subir main.
-
-Tras resolver permisos de datos y autorizar publicación, importar el repositorio en Vercel, seleccionar Next.js y la raíz que contiene package.json, Node 24.x, instalación con npm ci y compilación con npm run build. Mantener la salida predeterminada de Next.js y comprobar que la función /api/datos recibe data/datos_mvp.json. Validar la URL antes de registrarla aquí. [Documentación de Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+Vercel está conectado a `main` del repositorio privado. El despliegue de producción verificado corresponde a `8f6ce94`, con estado Ready y 32 s de compilación. Está configurado con Vercel Authentication para todos los despliegues. En la URL de producción, el tablero y el JSON de `/api/datos` se validaron con sesión autorizada y ambos exigieron autenticación en solicitudes anónimas. Consulta [ENTREGA.md](ENTREGA.md) para ver las pruebas y los pendientes.
