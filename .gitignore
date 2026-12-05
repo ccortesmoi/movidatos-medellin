@@ -34,3 +34,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Artefactos locales y datos privados
+.vercel/
+*.key
+*.p12
+*.pfx
+*.xlsx
+*.csv
+*.zip
+originales/
+fase24/
+fase29/
+auditoria_*.json

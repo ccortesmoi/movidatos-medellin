@@ -32,7 +32,7 @@ La estructura de la aplicación Next.js, validación con Zod, componentes de vis
 
 ## Ejecución local
 
-Requisitos: **Node.js 20 o superior** (compatible y probado con Node.js `v26.14.0`). En Windows PowerShell, usar `npm.cmd` si la política de ejecución restringe `npm.ps1`.
+Requisitos: Node.js 24.x (validado con 24.22.3). En Windows PowerShell, usar `npm.cmd` si la política de ejecución restringe `npm.ps1`.
 
 ```bash
 # 1. Instalación reproducible de dependencias
@@ -52,3 +52,28 @@ npm run lint        # ESLint
 npm test            # Pruebas unitarias con Vitest
 npm run build       # Compilación de producción Next.js
 ```
+## Pregunta y usuarios
+
+¿Cuándo se concentran los siniestros registrados en Medellín y hasta qué punto las mediciones SIMM permiten contextualizarlos? El tablero apoya a analistas de movilidad, estudiantes y ciudadanos interesados en la cobertura de observación.
+
+## Hallazgo y método
+
+De 2.249 eventos, 284 o 285 tienen alguna medición positiva de velocidad e intensidad en la misma hora y a 100 m, según el CRS supuesto. Es aproximadamente uno de cada ocho. El bloque con más registros es 06:00–11:59, con 766. Estas cifras describen registros y disponibilidad espacial y temporal.
+
+Se conservaron siniestros distintos que compartían coordenadas, velocidades nulas, intensidades cero y horas ausentes como estados diferenciados. Se excluyeron del cruce espacial 7.440 observaciones de ubicación anómala. Se ensayaron EPSG:6257 y EPSG:3116, reproyectando a 9377. Se cuenta cada evento una vez por escenario y radio. El tablero lee solo agregados y calcula porcentajes desde sus denominadores. Los usos y atribuciones de los datos se detallan en [DATA_LICENSES.md](DATA_LICENSES.md).
+
+## Equipo y entrega
+
+Cátedra Industria TI, Universidad Nacional de Colombia, sede Medellín. Integrantes (cinco nombres pendientes de confirmación por el equipo): 1. ___ · 2. ___ · 3. ___ · 4. ___ · 5. ___.
+
+URL definitiva de Vercel: pendiente de autorización de publicación.
+
+Antigravity asistió el desarrollo; el equipo reportó una auditoría externa posterior. Codex apoyó el trabajo previo de datos y la preparación documental y técnica de esta copia. El guion está en [PITCH.md](PITCH.md) y la evidencia de ejecución, rúbrica y pendientes en [ENTREGA.md](ENTREGA.md).
+
+## GitHub y Vercel
+
+Usar Node 24.x y el lockfile. Desde la raíz ejecutar `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` y `npm start`. En Windows puede usarse `npm.cmd`. La consulta de datos funciona desde el archivo local, sin variables de entorno de aplicación, llaves ni base de datos.
+
+El paquete Git conserva la rama main y el historial del equipo. Antes del envío, revisar git status, git log y git remote -v. Con autorización, configurar el remoto privado de GitHub y subir main.
+
+Tras resolver permisos de datos y autorizar publicación, importar el repositorio en Vercel, seleccionar Next.js y la raíz que contiene package.json, Node 24.x, instalación con npm ci y compilación con npm run build. Mantener la salida predeterminada de Next.js y comprobar que la función /api/datos recibe data/datos_mvp.json. Validar la URL antes de registrarla aquí. [Documentación de Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)

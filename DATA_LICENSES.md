@@ -1,0 +1,13 @@
+# Fuentes y condiciones de reutilización
+
+Atribución de los resultados: Distrito Especial de Ciencia, Tecnología e Innovación de Medellín, Secretaría de Movilidad y Observatorio de Movilidad. Elaboración de agregados: equipo MoviDatos Medellín. Periodo del análisis: 1–31 de octubre de 2023. Consulta documentada de las fuentes: 4 de diciembre de 2026.
+
+| Recurso | Evidencia | Condición pendiente |
+|---|---|---|
+| Siniestralidad, capa 0 de VM_Accidentes | La ficha atribuye la capa al Distrito y explica revisiones y geocodificación. [Servicio](https://www.medellin.gov.co/servidormapas/rest/services/transporte/VM_Accidentes/MapServer/0) · [Ficha](https://www.medellin.gov.co/servidormapas/rest/services/transporte/VM_Accidentes/MapServer/0/iteminfo) | El texto de uso trata calidad y alcance. Confirmar modalidad para publicar derivados. |
+| Inventario de fotodetección, capa 0 de VM_Pico_y_Placa | La ficha consultada tenía el campo de licencia vacío. El inventario describe el corte de consulta y carece de vigencia histórica por cámara. [Servicio](https://www.medellin.gov.co/servidormapas/rest/services/transporte/VM_Pico_y_Placa/MapServer/0) | Confirmar licencia y atribución específica. |
+| Tránsito SIMM, Excel mensual | Publicado por el Observatorio. El diccionario del CCT documenta carriles, cámaras, velocidad, intensidad y F/V. [Publicación](https://www.medellin.gov.co/es/secretaria-de-movilidad/observatorio-de-movilidad/componente-de-transito/) · [Diccionario](https://www.medellin.gov.co/es/wp-content/uploads/2023/09/Diccionario-BD-de-trafico-SMM.pdf) | La publicación mensual consultada no identifica una modalidad para el Excel. |
+
+La hipótesis de trabajo es Creative Commons. La Circular Conjunta 202660000054 de 2026 establece un marco para MEData y GeoMedellín con modalidades como CC BY y CC BY-SA, y contempla CC0 para ciertos casos. El texto no identifica la licencia de estos archivos. El Excel se distribuye desde el Observatorio. La política del portal condiciona la republicación de sus contenidos a autorización. Confirmar por recurso la modalidad o permiso, su alcance para agregados y las obligaciones de atribución y distribución antes de habilitar un repositorio, URL o vídeo públicos. [Circular](https://www.medellin.gov.co/normograma/docs/astrea/docs/C_SGMED_0054_2026.htm) · [Condiciones del portal](https://www.medellin.gov.co/es/transparencia/politica-de-tratamientos-de-datos/)
+
+El paquete incluye un JSON agregado. Los originales y tablas de eventos quedan fuera de distribución. El código fuente carece de una licencia de distribución explícita en la copia recibida. Corresponde a sus autores elegirla. La hipótesis CC para datos no licencia el software; las dependencias conservan sus licencias.
